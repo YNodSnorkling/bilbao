@@ -138,7 +138,7 @@ const BG={
   impFix:[['Ihr seid heute Morgen hier vorbeigelaufen. Hättet ihr es erkannt?','Hättet ihr gewusst, welchen Wert diese Brache hat?']]}
 };
 function modeOf(){if(S.game&&S.game.mode)return S.game.mode;if(S.game&&(S.game.closed||0)>0)return 'stadt';return null}
-function bergNav(){let b=null;for(const n of PLAYERS){const x=S.subs['7_'+n];if(x&&x.opt==='B'&&(!b||x.at<b.at))b={n,at:x.at}}return b&&b.n}
+function bergNav(){let b=null;for(const n of PLAYERS.filter(p=>p!=='Marcus')){const x=S.subs['7_'+n];if(x&&x.opt==='B'&&(!b||x.at<b.at))b={n,at:x.at}}return b&&b.n}
 function rv(r){const R=ROUNDS[r];if(modeOf()!=='berg')return R;const o=BG[R.id]||{};const X=Object.assign({},R,o,{via:null,auftrag:null,story:null,nonav:true});
  if(o.dossierFix)X.dossier=R.dossier.map(t=>{for(const [a,b] of o.dossierFix)t=t.replace(a,b);return t});
  if(o.impFix)X.imp=R.imp.map(t=>{for(const [a,b] of o.impFix)t=t===a?b:t;return t});return X}
@@ -169,7 +169,7 @@ const HIST=['Hafen','Fluss','Altstadt','Metro','Techpark','Kultur'].map((o,i)=>(
 if(typeof module!=='undefined')module.exports={play,HIST};
 </script>
 <script>
-document.addEventListener('pointerup',e=>{const vt=e.target.closest&&e.target.closest('[data-vt]');if(vt&&vt.closest('#app')&&me&&!S.subs['7_'+me]){w('subs/7_'+me,{opt:vt.dataset.vt,at:Date.now()});return}
+document.addEventListener('pointerup',e=>{const vt=e.target.closest&&e.target.closest('[data-vt]');if(vt&&vt.closest('#app')&&me&&me!=='Marcus'&&!S.subs['7_'+me]){w('subs/7_'+me,{opt:vt.dataset.vt,at:Date.now()});return}
 const tx=e.target.closest&&e.target.closest('[data-tx]');if(tx&&tx.closest('#app')&&!S.subs['6_'+me]){w('subs/6_'+me,{opt:tx.dataset.tx,at:Date.now()});return}
 const t=e.target.closest&&e.target.closest('[data-opt],[data-md]');if(!t||!t.closest('#app'))return;if(t.dataset.opt){const f=document.querySelector('#fc');if(f)draft.fc=f.value;draft.opt=t.dataset.opt}else{const f=document.querySelector('#fc');if(f)draft.fc=f.value;draft.md[+t.dataset.md[0]]=t.dataset.md[1]}if(document.activeElement)document.activeElement.blur();lastH='';render(true)});
 /* === EINSTELLUNGEN: hier die Firebase-Config einfügen === */
@@ -272,18 +272,18 @@ function render0(force){
   else if(closed===0&&!memoFirst())h+='<div class="card">Warte …</div>';
   else h+=roundCard(closed)}
  if(isHost)h+=hostPanel(closed);
- if(h===lastH&&!force)return;lastH=h;A.innerHTML=h+'<div class="foot band"></div><p class="mut" style="font-size:12px;margin-top:10px">App-Version 28</p>';bind()}
+ if(h===lastH&&!force)return;lastH=h;A.innerHTML=h+'<div class="foot band"></div><p class="mut" style="font-size:12px;margin-top:10px">App-Version 29</p>';bind()}
 function rankCard(rows,closed){let h='<div class="card"><h2>Rangliste nach Runde '+closed+'</h2><table><tr><th>#</th><th>Stadtwert</th><th>Schulden</th><th>PK</th></tr>';
  rows.forEach((x,i)=>{h+='<tr><td>'+(i+1)+'. '+av(x.hist?'Historisches Bilbao':x.n,26)+esc(x.n)+'</td><td>'+fmt(x.sw)+'</td><td>'+fmt(x.debt)+'</td><td>'+x.pk+'</td></tr>'});return h+'</table></div>'}
 const AREAS=['Industrie','Infrastruktur','Technologie','Kultur','Umwelt'];
 const AREA_OF={Industrie:'Industrie',Infrastruktur:'Infrastruktur',Metro:'Infrastruktur',Strassen:'Infrastruktur',Hafen:'Infrastruktur',Bildung:'Technologie',Universitaet:'Technologie',Forschung:'Technologie',Chip:'Technologie',Techpark:'Technologie',Kultur:'Kultur',Gastro:'Kultur',Tourismus:'Kultur',Altstadt:'Kultur',Umwelt:'Umwelt',Fluss:'Umwelt',Gruen:'Umwelt',Altlast:'Umwelt'};
 const AREA_HINT={Industrie:'bestehende Betriebe, Werften, Stahl',Infrastruktur:'Verkehr, Netze, Hafen',Technologie:'Forschung, Hochschulen, neue Branchen',Kultur:'Leuchtturmprojekte, Stadtidentität',Umwelt:'Fluss, Grünflächen, Altlasten'};
-function voteCard(){const v={};PLAYERS.forEach(n=>{const x=S.subs['7_'+n];if(x)v[n]=x.opt});const n=Object.keys(v).length,mine=v[me],all=n===5,boss=me==='Marcus'||isHost;
- let h='<div class="card"><span class="pill">Abstimmung</span><h2 style="margin-top:8px">Stadt oder Berg?</h2><p>Jeder stimmt für sich ab, ohne Absprache. Marcus sieht das Ergebnis und entscheidet.</p>';
- if(!mine){h+='<button class="opt" data-vt="S"><b>Stadt</b><small>Die Route durch Bilbao mit Orten, Navigation und Aufträgen in den Bars.</small></button><button class="opt" data-vt="B"><b>Berg</b><small>Ihr spielt nebenher, ohne feste Orte. Der Fokus liegt auf Bahnfahrt, Spaziergang und Essen auf dem Artxanda.</small></button>'}
- else h+='<p class="ok">✓ Deine Wahl: '+(mine==='B'?'Berg':'Stadt')+'.</p>';
- h+='<p class="mut">'+n+'/5 haben abgestimmt.'+(boss?'':' Marcus entscheidet, sobald alle gewählt haben.')+'</p>';
- if(boss){const who=k=>PLAYERS.filter(p=>v[p]===k);h+='<p><b>Stadt:</b> '+who('S').length+' ('+(who('S').join(', ')||'–')+')<br><b>Berg:</b> '+who('B').length+' ('+(who('B').join(', ')||'–')+')</p>';
+function voteCard(){const V=PLAYERS.filter(p=>p!=='Marcus'),v={};V.forEach(n=>{const x=S.subs['7_'+n];if(x)v[n]=x.opt});const n=Object.keys(v).length,mine=v[me],all=n===V.length,boss=me==='Marcus'||isHost,voter=me!=='Marcus';
+ let h='<div class="card"><span class="pill">Abstimmung</span><h2 style="margin-top:8px">Stadt oder Berg?</h2><p>Wolle, Spani, Tino und Mapes stimmen für sich ab, ohne Absprache. Marcus sieht das Ergebnis und entscheidet.</p>';
+ if(voter&&!mine){h+='<button class="opt" data-vt="S"><b>Stadt</b><small>Die Route durch Bilbao mit Orten, Navigation und Aufträgen in den Bars.</small></button><button class="opt" data-vt="B"><b>Berg</b><small>Ihr spielt nebenher, ohne feste Orte. Der Fokus liegt auf Bahnfahrt, Spaziergang und Essen auf dem Artxanda.</small></button>'}
+ else if(mine)h+='<p class="ok">✓ Deine Wahl: '+(mine==='B'?'Berg':'Stadt')+'.</p>';
+ h+='<p class="mut">'+n+'/4 haben abgestimmt.'+(boss?'':' Marcus entscheidet, sobald alle gewählt haben.')+'</p>';
+ if(boss){const who=k=>V.filter(p=>v[p]===k);h+='<p><b>Stadt:</b> '+who('S').length+' ('+(who('S').join(', ')||'–')+')<br><b>Berg:</b> '+who('B').length+' ('+(who('B').join(', ')||'–')+')</p>';
   h+='<p><button id="modeS" '+(all||isHost?'':'disabled')+'>Stadt festlegen</button> <button id="modeB" '+(all||isHost?'':'disabled')+'>Berg festlegen</button></p>'+(all||isHost?'':'<p class="mut">Die Knöpfe sind frei, sobald alle abgestimmt haben.</p>')}
  return h+'</div>'}
 function modePill(){const m=modeOf();return m?'<p class="mut" style="margin:0 0 8px">Modus: <b>'+(m==='berg'?'Berg':'Stadt')+'</b></p>':''}
@@ -412,7 +412,7 @@ function bind(){
  const fl=$('#fillBtn');if(fl)fl.onclick=async()=>{const r=Math.min(6,S.game.closed||0);const pick=a=>a[Math.floor(Math.random()*a.length)];
   for(const n of PLAYERS){const p=S.players[n]||{};
    if(!p.memo)await w('players/'+n,{...p,uid,memo:'Testmemo von '+n,pts:{Industrie:20,Infrastruktur:20,Technologie:20,Kultur:20,Umwelt:20},memoAt:Date.now()+PLAYERS.indexOf(n)});
-   if(r===0&&!S.subs['7_'+n])await w('subs/7_'+n,{opt:pick(['S','B']),at:Date.now()});
+   if(r===0&&n!=='Marcus'&&!S.subs['7_'+n])await w('subs/7_'+n,{opt:pick(['S','B']),at:Date.now()});
    if(r<6&&!S.subs[r+'_'+n])await w('subs/'+r+'_'+n,{opt:pick(Object.keys(ROUNDS[r].opts)),md:[pick(['A','B','C']),pick(['A','B','C','D'])],fc:'',at:Date.now()})}};
  const q=$('#qr');if(q&&window.qrcode){const c=qrcode(0,'M');c.addData(location.origin+location.pathname);c.make();q.innerHTML=c.createSvgTag(5,0)}}
 (async()=>{

@@ -165,7 +165,7 @@ function play(ch,upto,fin){
  const kk={};for(const a in k)kk[a]=Math.min(100,Math.max(0,k[a]));
  const kern=3150+2*(100*(.30*kk.W+.25*kk.I+.20*kk.L+.25*kk.A)-3150),pk=Math.max(PK,0);
  return {sw:Math.round(kern*(.85+.15*pk/100)+K-S),debt:Math.round(S),pk:Math.round(PK*10)/10,cash:Math.round(K),k:kk}}
-const HMD=[['B','B'],['B','A'],['B','B'],['A','B'],['A','B'],['A','B']];
+const HMD=[['A','D'],['C','D'],['C','D'],['A','B'],['A','A'],['A','C']];
 const HIST=['Hafen','Fluss','Altstadt','Metro','Techpark','Kultur'].map((o,i)=>({opt:o,md:HMD[i]}));
 if(typeof module!=='undefined')module.exports={play,HIST};
 </script>
@@ -278,7 +278,7 @@ function render0(force){
   else if(closed===0&&!memoFirst())h+='<div class="card">Warte …</div>';
   else h+=roundCard(closed)}
  if(isHost)h+=hostPanel(closed);
- if(h===lastH&&!force)return;lastH=h;A.innerHTML=h+'<div class="foot band"></div><p class="mut" style="font-size:12px;margin-top:10px">App-Version 37</p>';bind()}
+ if(h===lastH&&!force)return;lastH=h;A.innerHTML=h+'<div class="foot band"></div><p class="mut" style="font-size:12px;margin-top:10px">App-Version 38</p>';bind()}
 function rankCard(rows,closed){let h='<div class="card"><h2>Rangliste nach Runde '+closed+'</h2><table><tr><th>#</th><th>Stadtwert</th><th>Schulden</th><th>PK</th></tr>';
  rows.forEach((x,i)=>{h+='<tr><td>'+(i+1)+'. '+av(x.hist?'Historisches Bilbao':x.n,26)+esc(x.n)+'</td><td>'+fmt(x.sw)+'</td><td>'+fmt(x.debt)+'</td><td>'+x.pk+'</td></tr>'});return h+'</table></div>'}
 const AREAS=['Industrie','Infrastruktur','Technologie','Kultur','Umwelt'];

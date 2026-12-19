@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0b0a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PCT Bilbao"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0b0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PCT Bilbao"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <title>PCT 2026 Bilbao</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1e8d6;--card:#fbf6ea;--ink:#2a1d19;--mut:#6d5f55;--acc:#a3302a;--acc2:#2f5d3a;--on2:#fff;--line:#d9c9a8;--ok:#2c7a4b;--hero:#0d0b0a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14100e;--card:#221a17;--ink:#f1e8d6;--mut:#a89c8c;--acc:#cf4a3d;--acc2:#86c093;--on2:#10200f;--line:#3d3029;--ok:#5cc58a}}
-:root[data-theme="dark"]{--bg:#14100e;--card:#221a17;--ink:#f1e8d6;--mut:#a89c8c;--acc:#cf4a3d;--acc2:#86c093;--on2:#10200f;--line:#3d3029;--ok:#5cc58a}
+:root{--bg:#f4f2ef;--card:#ffffff;--ink:#121212;--mut:#5f5a57;--acc:#e30613;--acc2:#121212;--on2:#fff;--line:#dcd6d0;--ok:#1f7a3f;--hero:#0b0b0b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--card:#1a1a1a;--ink:#f5f2ee;--mut:#a9a39d;--acc:#ec1c24;--acc2:#f5f2ee;--on2:#121212;--line:#333;--ok:#5cc58a}}
+:root[data-theme="dark"]{--bg:#0e0e0e;--card:#1a1a1a;--ink:#f5f2ee;--mut:#a9a39d;--acc:#ec1c24;--acc2:#f5f2ee;--on2:#121212;--line:#333;--ok:#5cc58a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
 #app{max-width:640px;margin:0 auto;padding:0 16px 80px}
-.band{height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Crect width='24' height='12' fill='%23a3302a'/%3E%3Cpath d='M12 1L18 6 12 11 6 6Z' fill='%23f1e6cf'/%3E%3Cpath d='M12 3.5L14.5 6 12 8.5 9.5 6Z' fill='%232f5d3a'/%3E%3Crect y='5' width='3' height='2' fill='%23f1e6cf'/%3E%3Crect x='21' y='5' width='3' height='2' fill='%23f1e6cf'/%3E%3C/svg%3E") repeat-x;image-rendering:pixelated}
-.hero{margin:0 -16px;background:radial-gradient(circle at 12% 28%,rgba(255,186,92,.30) 0 5%,transparent 6%),radial-gradient(circle at 82% 18%,rgba(255,186,92,.22) 0 7%,transparent 8%),radial-gradient(circle at 66% 70%,rgba(255,186,92,.16) 0 4%,transparent 5%),var(--hero);color:#fff;padding:28px 20px 20px}
+.band{height:12px;background:repeating-linear-gradient(90deg,#e30613 0 14px,#fff 14px 28px)}
+.hero{margin:0 -16px;background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 100%),repeating-linear-gradient(90deg,#161616 0 22px,#0b0b0b 22px 44px);color:#fff;padding:28px 20px 20px;border-bottom:6px solid #e30613}
 .hero .big{font:400 clamp(44px,16vw,76px)/.92 Anton,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.5px;margin:0}
 .hero .rule{height:2px;background:#fff;margin:14px 0 10px;width:100%}
 .hero .tag{font-size:17px;color:#f1e6cf}.hero .tag b{color:#fff}.hero .kicker{font-size:13px;color:#b9ad9b;margin-top:2px}
 .faces{display:flex;margin-top:16px}.faces .av{width:56px;height:56px;margin-right:-10px;border:3px solid var(--hero)}
-.bar{margin:0 -16px;background:var(--hero);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:10px}
+.bar{margin:0 -16px;background:var(--hero);border-bottom:3px solid #e30613;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:10px}
 .bar .t{font:400 22px/1 Anton,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.5px}
 .bar .who{display:flex;align-items:center;gap:8px;font-size:14px}.bar .who b{color:#fff}
 .av{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:var(--line);vertical-align:middle;flex:none}
@@ -278,7 +278,7 @@ function render0(force){
   else if(closed===0&&!memoFirst())h+='<div class="card">Warte …</div>';
   else h+=roundCard(closed)}
  if(isHost)h+=hostPanel(closed);
- if(h===lastH&&!force)return;lastH=h;A.innerHTML=h+'<div class="foot band"></div><p class="mut" style="font-size:12px;margin-top:10px">App-Version 38</p>';bind()}
+ if(h===lastH&&!force)return;lastH=h;A.innerHTML=h+'<div class="foot band"></div><p class="mut" style="font-size:12px;margin-top:10px">App-Version 39</p>';bind()}
 function rankCard(rows,closed){let h='<div class="card"><h2>Rangliste nach Runde '+closed+'</h2><table><tr><th>#</th><th>Stadtwert</th><th>Schulden</th><th>PK</th></tr>';
  rows.forEach((x,i)=>{h+='<tr><td>'+(i+1)+'. '+av(x.hist?'Historisches Bilbao':x.n,26)+esc(x.n)+'</td><td>'+fmt(x.sw)+'</td><td>'+fmt(x.debt)+'</td><td>'+x.pk+'</td></tr>'});return h+'</table></div>'}
 const AREAS=['Industrie','Infrastruktur','Technologie','Kultur','Umwelt'];
